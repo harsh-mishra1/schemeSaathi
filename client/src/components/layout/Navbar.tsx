@@ -1,29 +1,43 @@
 import { MessageCircle, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link, usePathname } from "@/lib/router";
+
+const NAV = [
+  { href: "/", label: "Home" },
+  { href: "/schemes", label: "Directory" },
+];
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const path = usePathname();
+  const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-xl border-b border-border/50 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Logo */}
-        <a href="/" className="flex items-center gap-2 group">
+        <Link href="/" className="flex items-center gap-2 group">
           <div className="w-10 h-10 bg-primary text-primary-foreground rounded-xl flex items-center justify-center font-display font-black text-xl shadow-lg shadow-primary/20 group-hover:scale-105 transition-transform">
             S
           </div>
           <span className="font-display font-bold text-2xl tracking-tight text-foreground">
             Scheme<span className="text-primary">Saathi</span>
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
-          <a href="/" className="font-semibold text-primary">
-            Home
-          </a>
-          
+          {NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              className={`font-semibold transition-colors ${isActive(n.href) ? "text-primary" : "text-foreground/70 hover:text-primary"}`}
+            >
+              {n.label}
+            </Link>
+          ))}
+
           <a
             href="https://wa.me/14155238886"
             target="_blank"
@@ -54,13 +68,16 @@ export function Navbar() {
             className="md:hidden border-t border-border/50 bg-background overflow-hidden"
           >
             <div className="px-4 py-6 flex flex-col gap-4">
-              <a
-                href="/"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-lg font-bold p-2 rounded-lg bg-primary/10 text-primary"
-              >
-                Home
-              </a>
+              {NAV.map((n) => (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`text-lg font-bold p-2 rounded-lg ${isActive(n.href) ? "bg-primary/10 text-primary" : "text-foreground"}`}
+                >
+                  {n.label}
+                </Link>
+              ))}
               <a
                 href="https://wa.me/14155238886"
                 target="_blank"

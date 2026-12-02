@@ -1,6 +1,7 @@
 import BlurFade from "@/components/ui/blur-fade";
 import { AnimatedProcessBeam } from "@/components/ui/animated-process-beam";
-import { MessageCircle, Mic, FileText, ShieldCheck, Languages, MapPin, Bell } from "lucide-react";
+import { Link } from "@/lib/router";
+import { MessageCircle, LayoutGrid, Mic, FileText, ShieldCheck, Languages, MapPin, Bell } from "lucide-react";
 
 export default function Home() {
   const features = [
@@ -50,6 +51,13 @@ export default function Home() {
             <MessageCircle className="w-6 h-6" />
             Chat on WhatsApp
           </a>
+          <Link
+            href="/schemes"
+            className="w-full sm:w-auto flex items-center justify-center gap-3 border-2 border-foreground/10 bg-white/70 hover:border-primary hover:text-primary rounded-full px-8 py-5 text-xl font-bold transition-all hover:-translate-y-1"
+          >
+            <LayoutGrid className="w-6 h-6" />
+            Browse Schemes
+          </Link>
         </BlurFade>
       </section>
 
